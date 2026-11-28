@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#0D2042" id="metaThemeColor" />
   <title>Apps linsrafa — Aplicativos Android, Políticas e Suporte</title>
   <meta name="description" content="Portal oficial dos aplicativos Android desenvolvidos por Rafael Sales Lins (linsrafa). Acesse nossos apps na Google Play, Políticas de Privacidade, Termos de Uso e Suporte Oficial." />
@@ -10,8 +12,12 @@
   <meta property="og:description" content="Conheça os aplicativos Android da linsrafa, consulte Políticas de Privacidade e fale com o nosso suporte oficial." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./assets/capa-linsrafa.jpg" />
-  <link rel="icon" type="image/jpeg" href="./assets/logo-linsrafa.jpg" />
+
+  <!-- Ícone oficial SVG para a aba do navegador + fallback -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="alternate icon" type="image/jpeg" href="./assets/logo-linsrafa.jpg" />
   <link rel="apple-touch-icon" href="./assets/logo-linsrafa.jpg" />
+
   <style>
     /* =========================================================================
        PALETA OFICIAL APPS LINSRAFA (Baseada na Logo "R" e Capa Oficial)
@@ -30,29 +36,27 @@
       --on-secondary-container: #0A1D3D;
 
       --tertiary: #00A8B5;
-      --on-tertiary: #FFFFFF;
       --tertiary-container: #CCF2F4;
       --on-tertiary-container: #002D31;
 
       --accent-glow: #00E5FF;
-      --success: #1B874B;
       --success-container: #D7F5E4;
-      --on-success-container: #08331B;
+      --on-success-container: #08381E;
       --warning-container: #FFF0D4;
-      --on-warning-container: #4F3100;
+      --on-warning-container: #543400;
 
       --bg: #F1F6FA;
-      --on-bg: #101A2B;
+      --on-bg: #0F1A2B;
       --surface: #FFFFFF;
-      --on-surface: #101A2B;
-      --surface-variant: #E4EDF5;
-      --on-surface-variant: #465870;
-      --outline: #C1D0E0;
+      --on-surface: #0F1A2B;
+      --surface-variant: #E5EEF6;
+      --on-surface-variant: #4A5D75;
+      --outline: #C3D2E2;
 
-      --hero-start: #071022;
-      --hero-mid: #102447;
-      --hero-end: #09455E;
-      --shadow-card: 0 2px 10px rgba(10, 35, 70, 0.07), 0 8px 24px rgba(16, 26, 43, 0.05);
+      --hero-start: #071124;
+      --hero-mid: #10274D;
+      --hero-end: #094863;
+      --shadow-card: 0 2px 10px rgba(10, 35, 70, 0.06), 0 8px 22px rgba(16, 26, 43, 0.05);
       --radius-card: 18px;
       --radius-pill: 999px;
     }
@@ -60,7 +64,7 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --primary: #2CE6FF;
-        --primary-text: #59ECFF;
+        --primary-text: #5CEEFF;
         --on-primary: #03222C;
         --primary-container: #0B3A4D;
         --on-primary-container: #C2F6FF;
@@ -71,35 +75,33 @@
         --on-secondary-container: #D7E5FF;
 
         --tertiary: #5CE1E6;
-        --on-tertiary: #002F33;
         --tertiary-container: #0A4046;
         --on-tertiary-container: #B9F3F5;
 
         --accent-glow: #2CE6FF;
-        --success: #5AD18B;
         --success-container: #113823;
-        --on-success-container: #C5F5D8;
-        --warning-container: #3E2D0F;
-        --on-warning-container: #FFE0A6;
+        --on-success-container: #C0F5D5;
+        --warning-container: #3D2B0D;
+        --on-warning-container: #FFE0A3;
 
         --bg: #08101E;
         --on-bg: #E6EFF8;
         --surface: #101B2E;
         --on-surface: #F0F6FC;
-        --surface-variant: #182640;
-        --on-surface-variant: #A6B8D0;
-        --outline: #283C60;
+        --surface-variant: #182742;
+        --on-surface-variant: #A2B5CE;
+        --outline: #273B5E;
 
         --hero-start: #050B16;
-        --hero-mid: #0D1F40;
-        --hero-end: #07384D;
-        --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.45);
+        --hero-mid: #0D2042;
+        --hero-end: #07394F;
+        --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.42);
       }
     }
 
     :root[data-theme="dark"] {
       --primary: #2CE6FF;
-      --primary-text: #59ECFF;
+      --primary-text: #5CEEFF;
       --on-primary: #03222C;
       --primary-container: #0B3A4D;
       --on-primary-container: #C2F6FF;
@@ -110,29 +112,27 @@
       --on-secondary-container: #D7E5FF;
 
       --tertiary: #5CE1E6;
-      --on-tertiary: #002F33;
       --tertiary-container: #0A4046;
       --on-tertiary-container: #B9F3F5;
 
       --accent-glow: #2CE6FF;
-      --success: #5AD18B;
       --success-container: #113823;
-      --on-success-container: #C5F5D8;
-      --warning-container: #3E2D0F;
-      --on-warning-container: #FFE0A6;
+      --on-success-container: #C0F5D5;
+      --warning-container: #3D2B0D;
+      --on-warning-container: #FFE0A3;
 
       --bg: #08101E;
       --on-bg: #E6EFF8;
       --surface: #101B2E;
       --on-surface: #F0F6FC;
-      --surface-variant: #182640;
-      --on-surface-variant: #A6B8D0;
-      --outline: #283C60;
+      --surface-variant: #182742;
+      --on-surface-variant: #A2B5CE;
+      --outline: #273B5E;
 
       --hero-start: #050B16;
-      --hero-mid: #0D1F40;
-      --hero-end: #07384D;
-      --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.45);
+      --hero-mid: #0D2042;
+      --hero-end: #07394F;
+      --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.42);
     }
 
     * {
@@ -145,36 +145,40 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--on-bg);
-      line-height: 1.65;
-      font-size: 16px;
+      line-height: 1.55;
+      font-size: 15px;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* =========================================================================
-       BARRA SUPERIOR FIXA (TopAppBar Material 3)
+       BARRA SUPERIOR FIXA COM ABAS INTEGRADAS (OPÇÃO A — ZERO ROLAGEM)
        ========================================================================= */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
     }
 
     .topbar-inner {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 10px 18px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -184,7 +188,7 @@
       text-decoration: none;
       color: var(--on-surface);
       font-weight: 800;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       letter-spacing: -0.015em;
     }
 
@@ -194,12 +198,9 @@
       border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
-      background: #0F2142;
+      background: #0E1E3D;
       border: 1px solid color-mix(in srgb, var(--accent-glow) 45%, transparent);
-      box-shadow: 0 2px 10px rgba(0, 180, 216, 0.28);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0, 180, 216, 0.26);
     }
 
     .brand-logo-sm img {
@@ -214,33 +215,56 @@
       font-size: 0.72rem;
       font-weight: 500;
       color: var(--on-surface-variant);
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
-    .topbar-actions {
-      display: flex;
+    /* Navegação principal por abas */
+    .main-tabs {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
     }
 
-    .nav-support-btn {
+    .tab-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 7px 14px;
       border-radius: var(--radius-pill);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: inherit;
       font-size: 0.84rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
     }
 
-    .nav-support-btn:hover {
-      filter: brightness(0.95);
-      transform: translateY(-1px);
+    .tab-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tab-count {
+      font-size: 0.73rem;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, currentColor 14%, transparent);
     }
 
     .theme-btn {
@@ -251,11 +275,12 @@
       color: var(--on-surface);
       border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
       border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 0.84rem;
+      padding: 7px 13px;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease, color 0.15s ease;
+      font-family: inherit;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
     .theme-btn:hover {
@@ -263,68 +288,122 @@
       color: var(--on-primary-container);
     }
 
-    .theme-btn:active,
-    .nav-support-btn:active {
+    .theme-btn:active {
       transform: scale(0.97);
     }
 
     /* =========================================================================
-       CABEÇALHO HERO COM CAPA OFICIAL + LOGO "R" LINSRAFA
+       CONTAINER PRINCIPAL COMPACTO (APPS JÁ VISÍVEIS NA 1ª TELA)
        ========================================================================= */
-    .hero {
-      position: relative;
-      background: linear-gradient(145deg, var(--hero-start) 0%, var(--hero-mid) 56%, var(--hero-end) 100%);
-      color: #FFFFFF;
-      padding: 24px 16px 76px;
-      text-align: center;
-      overflow: hidden;
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .hero::before {
+    /* Mini-Hero Horizontal Compacto (com a capa oficial ao lado, sem empurrar os apps) */
+    .hero-compact {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.95fr);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-mid) 58%, var(--hero-end) 100%);
+      border: 1px solid color-mix(in srgb, var(--accent-glow) 28%, var(--outline));
+      box-shadow: var(--shadow-card);
+      color: #FFFFFF;
+    }
+
+    .hero-compact::before {
       content: "";
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(circle at 14% 20%, rgba(44, 230, 255, 0.22), transparent 45%),
-        radial-gradient(circle at 86% 75%, rgba(92, 160, 255, 0.2), transparent 48%);
+      background: radial-gradient(circle at 12% 20%, rgba(44, 230, 255, 0.18), transparent 45%);
       pointer-events: none;
     }
 
-    .hero-curve-edge {
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      right: 0;
-      height: 28px;
-      pointer-events: none;
-    }
-
-    .hero-curve-edge svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .hero-inner {
+    .hero-copy {
       position: relative;
-      max-width: 920px;
-      margin: 0 auto;
+      z-index: 1;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
     }
 
-    /* Vitrine panorâmica da capa oficial */
-    .hero-cover-frame {
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8CF4FF;
+      background: rgba(44, 230, 255, 0.12);
+      border: 1px solid rgba(44, 230, 255, 0.3);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-copy h1 .accent {
+      background: linear-gradient(90deg, #FFFFFF 0%, #8CF4FF 60%, #2CE6FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(232, 245, 255, 0.88);
+      max-width: 520px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #E8F8FF;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-media {
       position: relative;
-      max-width: 820px;
-      margin: 0 auto;
-      border-radius: 22px;
+      min-height: 158px;
       overflow: hidden;
-      border: 1px solid rgba(44, 230, 255, 0.32);
-      box-shadow: 0 16px 40px rgba(3, 8, 20, 0.55), 0 0 28px rgba(0, 229, 255, 0.14);
-      aspect-ratio: 16 / 7.6;
       background: #0B1933;
     }
 
-    .hero-cover-frame img {
+    .hero-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -332,301 +411,95 @@
       display: block;
     }
 
-    .hero-cover-frame::after {
+    .hero-media::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(7, 16, 34, 0.04) 0%,
-        rgba(7, 16, 34, 0.08) 60%,
-        rgba(7, 16, 34, 0.52) 100%
-      );
+      background: linear-gradient(90deg, rgba(11, 25, 51, 0.72) 0%, rgba(11, 25, 51, 0.08) 28%, transparent 100%);
       pointer-events: none;
     }
 
-    .app-icon-wrap {
-      position: relative;
-      z-index: 2;
-      width: 92px;
-      height: 92px;
-      margin: -46px auto 14px;
-      border-radius: 24px;
-      background: #0F2142;
-      box-shadow:
-        0 12px 30px rgba(3, 10, 24, 0.6),
-        0 0 0 4px rgba(10, 25, 52, 0.92),
-        0 0 0 6px rgba(44, 230, 255, 0.45),
-        0 0 26px rgba(44, 230, 255, 0.28);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .app-icon-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.8rem, 4.2vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-
-    .hero h1 .accent-word {
-      background: linear-gradient(90deg, #FFFFFF 0%, #8CF4FF 60%, #2CE6FF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero p {
-      margin: 0 auto;
-      max-width: 650px;
-      font-size: 1rem;
-      color: rgba(235, 246, 255, 0.92);
-    }
-
-    .trust-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 20px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(44, 230, 255, 0.34);
-      color: #FFFFFF;
-    }
-
-    .meta-bar {
-      margin-top: 16px;
-      font-size: 0.86rem;
-      color: rgba(225, 240, 255, 0.85);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px 10px;
-    }
-
-    .meta-sep {
-      opacity: 0.55;
-    }
-
     /* =========================================================================
-       CONTAINER PRINCIPAL & CARDS MATERIAL 3
+       PAINÉIS DAS ABAS
        ========================================================================= */
-    .container {
-      max-width: 960px;
-      margin: -30px auto 52px;
-      padding: 0 16px;
-      position: relative;
-      z-index: 2;
+    .tab-panel {
+      display: none;
+      animation: fadePanel 0.18s ease;
     }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .m3-card {
-      background: var(--surface);
-      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      padding: clamp(20px, 3.2vw, 30px);
-    }
-
-    .summary-card {
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-      border-radius: var(--radius-card);
-      padding: 20px 22px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      box-shadow: var(--shadow-card);
-    }
-
-    .summary-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: var(--secondary);
-      color: var(--on-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
-    .summary-card strong {
+    .tab-panel.active {
       display: block;
-      font-size: 1.03rem;
-      margin-bottom: 4px;
     }
 
-    .summary-card p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--on-secondary-container);
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Navegação rápida por tópicos */
-    .section-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--primary-text);
-      margin: 0 0 10px 4px;
-    }
-
-    nav.toc-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    nav.toc-grid a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-variant);
-      color: var(--on-surface);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    nav.toc-grid a:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
-    }
-
-    nav.toc-grid a:active {
-      transform: scale(0.98);
-    }
-
-    /* Cabeçalhos de seção */
-    .portal-section {
-      scroll-margin-top: 78px;
-    }
-
-    .sec-head {
+    /* Barra de filtros dos aplicativos */
+    .toolbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
-    .sec-head-left {
+    .filter-pills {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
-    .sec-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      flex-shrink: 0;
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .sec-badge.navy {
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-    }
-
-    .sec-badge.teal {
-      background: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--on-surface);
-      line-height: 1.25;
-      letter-spacing: -0.015em;
-    }
-
-    .sec-counter {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 12px;
+    .filter-btn {
+      padding: 6px 13px;
       border-radius: var(--radius-pill);
-      background: var(--surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 75%, transparent);
+      background: var(--surface);
       color: var(--on-surface-variant);
-      border: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    p {
-      margin: 0 0 12px;
+    .filter-btn:hover {
       color: var(--on-surface);
+      border-color: var(--primary);
     }
 
-    p:last-child {
-      margin-bottom: 0;
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: transparent;
     }
 
-    .muted {
+    .toolbar-hint {
+      font-size: 0.8rem;
       color: var(--on-surface-variant);
-      font-size: 0.94rem;
     }
 
-    /* =========================================================================
-       GRADE DE APLICATIVOS
-       ========================================================================= */
+    /* Grade compacta dos 5 aplicativos */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
     }
 
     .app-card {
       position: relative;
       display: flex;
       flex-direction: column;
-      background: var(--surface-variant);
-      border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+      gap: 11px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
       overflow: hidden;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .app-card::before {
@@ -635,34 +508,29 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
+      height: 3.5px;
       background: var(--app-accent, var(--primary));
     }
 
     .app-card:hover {
       transform: translateY(-2px);
       border-color: color-mix(in srgb, var(--app-accent, var(--primary)) 55%, var(--outline));
-      box-shadow: 0 8px 22px rgba(8, 22, 46, 0.12);
     }
 
     .app-card-top {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 12px;
     }
 
     .app-card-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 15px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: #0F1A2B;
     }
 
@@ -673,35 +541,39 @@
     }
 
     .app-card-head {
-      flex: 1;
       min-width: 0;
+      flex: 1;
     }
 
     .app-card-title {
-      margin: 0 0 4px;
-      font-size: 1.08rem;
+      margin: 0 0 3px;
+      font-size: 1.03rem;
       font-weight: 800;
       color: var(--on-surface);
-      line-height: 1.25;
+      line-height: 1.2;
+    }
+
+    .app-subline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .app-category {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--on-surface-variant);
-      display: block;
-      margin-bottom: 6px;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: var(--radius-pill);
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
 
     .status-badge.live {
@@ -715,67 +587,48 @@
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: currentColor;
-      display: inline-block;
     }
 
     .app-desc {
-      font-size: 0.91rem;
+      margin: 0;
+      font-size: 0.87rem;
       color: var(--on-surface-variant);
-      margin: 0 0 12px;
-      line-height: 1.55;
+      line-height: 1.48;
       flex: 1;
-    }
-
-    .app-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .app-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: color-mix(in srgb, var(--surface) 75%, transparent);
-      color: var(--on-surface-variant);
-      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
     }
 
     .app-actions {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 8px;
-      margin-top: auto;
+      padding-top: 2px;
     }
 
-    .btn-store,
-    .btn-doc {
+    .btn-store {
+      flex: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
       font-family: inherit;
-      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-store.available {
       background: var(--primary);
       color: var(--on-primary);
-      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 30%, transparent);
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 28%, transparent);
     }
 
     .btn-store.available:hover {
@@ -784,49 +637,90 @@
     }
 
     .btn-store.unavailable {
-      background: color-mix(in srgb, var(--surface) 65%, var(--surface-variant));
+      background: var(--surface-variant);
       color: var(--on-surface-variant);
-      border: 1px dashed color-mix(in srgb, var(--outline) 90%, transparent);
+      border: 1px dashed color-mix(in srgb, var(--outline) 95%, transparent);
     }
 
     .btn-store.unavailable:hover {
-      background: var(--surface);
       color: var(--on-surface);
       border-color: var(--primary);
     }
 
-    .doc-links-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-doc {
-      background: var(--surface);
+    .btn-doc-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-variant);
       color: var(--on-surface);
-      border: 1px solid color-mix(in srgb, var(--outline) 70%, transparent);
-      font-size: 0.82rem;
-      padding: 8px 10px;
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-doc:hover {
+    .btn-doc-mini:hover {
       background: var(--primary-container);
       color: var(--on-primary-container);
       border-color: color-mix(in srgb, var(--primary) 45%, transparent);
     }
 
-    .btn-doc.unavailable {
-      opacity: 0.85;
+    .btn-doc-mini.unavailable {
       border-style: dashed;
-    }
-
-    .btn-store:active,
-    .btn-doc:active {
-      transform: scale(0.98);
+      color: var(--on-surface-variant);
     }
 
     /* =========================================================================
-       CENTRAL DE POLÍTICAS E TERMOS
+       ABA POLÍTICAS & ABA SUPORTE (CARDS MATERIAL 3)
        ========================================================================= */
+    .m3-card {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: clamp(18px, 3vw, 26px);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .panel-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .muted {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
     .policy-list {
       list-style: none;
       padding: 0;
@@ -840,27 +734,42 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px 14px;
-      padding: 13px 16px;
+      gap: 10px;
+      padding: 12px 15px;
       border-radius: 13px;
       background: var(--surface-variant);
-      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      border: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
       border-left: 4px solid var(--row-accent, var(--primary));
     }
 
-    .policy-row-info {
+    .policy-row-left {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .policy-mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .policy-mini-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .policy-row-info strong {
-      font-size: 0.96rem;
+      display: block;
+      font-size: 0.94rem;
       color: var(--on-surface);
     }
 
     .policy-row-info span {
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       color: var(--on-surface-variant);
     }
 
@@ -879,18 +788,17 @@
       background: var(--surface);
       color: var(--primary-text);
       border: 1px solid color-mix(in srgb, var(--outline) 70%, transparent);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       font-family: inherit;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .chip-link:hover {
       background: var(--primary-container);
       color: var(--on-primary-container);
-      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
     }
 
     .chip-link.unavailable {
@@ -898,54 +806,49 @@
       border-style: dashed;
     }
 
-    /* =========================================================================
-       SOBRE (PILARES DE QUALIDADE)
-       ========================================================================= */
-    .info-grid {
+    .pillars-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 16px;
     }
 
-    .info-tile {
+    .pillar-tile {
       background: var(--surface-variant);
-      border-radius: 14px;
-      padding: 15px 16px;
+      border-radius: 13px;
+      padding: 13px 15px;
       border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
     }
 
-    .info-tile .label {
+    .pillar-tile .label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary-text);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .info-tile .value {
-      font-size: 0.92rem;
+    .pillar-tile .value {
+      font-size: 0.86rem;
       color: var(--on-surface);
-      line-height: 1.5;
     }
 
-    /* =========================================================================
-       CARTÃO DE SUPORTE GERAL
-       ========================================================================= */
+    /* Cartão de Suporte Geral */
     .contact-card {
       background: var(--primary-container);
       color: var(--on-primary-container);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 15px;
+      padding: 20px;
       margin-top: 14px;
-      border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
     }
 
     .contact-card p {
+      margin: 0 0 6px;
       color: var(--on-primary-container);
-      margin-bottom: 7px;
+      font-size: 0.92rem;
     }
 
     .contact-actions {
@@ -961,15 +864,13 @@
       gap: 8px;
       background-color: var(--primary);
       color: var(--on-primary);
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 3px 12px color-mix(in srgb, var(--primary) 34%, transparent);
-      transition: transform 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 32%, transparent);
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
     .btn-email:hover {
@@ -981,81 +882,44 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
       color: var(--on-surface);
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.12s ease, background-color 0.15s ease;
     }
 
     .btn-copy-email:hover {
       background: var(--surface);
-      transform: translateY(-1px);
     }
 
     .contact-hint {
-      margin-top: 12px;
-      font-size: 0.85rem;
+      margin-top: 11px !important;
+      font-size: 0.83rem !important;
       opacity: 0.88;
-      line-height: 1.5;
     }
 
     /* =========================================================================
-       RODAPÉ E BOTÃO VOLTAR AO TOPO
+       RODAPÉ COMPACTO
        ========================================================================= */
     footer {
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
       text-align: center;
       color: var(--on-surface-variant);
-      font-size: 0.86rem;
-      padding: 8px 16px 60px;
+      font-size: 0.82rem;
+      padding: 16px;
     }
 
     footer p {
-      color: var(--on-surface-variant);
-      margin-bottom: 6px;
-    }
-
-    .back-to-top {
-      position: fixed;
-      right: 20px;
-      bottom: 24px;
-      z-index: 35;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 11px 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-      background: var(--primary);
-      color: var(--on-primary);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 38%, rgba(0, 0, 0, 0.25));
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(14px) scale(0.95);
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, filter 0.15s ease;
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0) scale(1);
-    }
-
-    .back-to-top:hover {
-      filter: brightness(0.93);
-      transform: translateY(-2px) scale(1.02);
+      margin: 0;
     }
 
     /* =========================================================================
-       MODAL "SITE TEMPORARIAMENTE INDISPONÍVEL"
+       MODAL "SITE TEMPORARIAMENTE INDISPONÍVEL" + TOAST
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -1080,15 +944,15 @@
 
     .modal-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: var(--surface);
       color: var(--on-surface);
-      border-radius: 22px;
+      border-radius: 20px;
       border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--outline));
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      padding: 26px 24px 22px;
+      padding: 24px 22px 20px;
       text-align: center;
-      transform: translateY(12px) scale(0.97);
+      transform: translateY(10px) scale(0.97);
       transition: transform 0.2s ease;
     }
 
@@ -1097,30 +961,29 @@
     }
 
     .modal-icon {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 15px;
       background: var(--warning-container);
       color: var(--on-warning-container);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
     }
 
     .modal-title {
       margin: 0 0 8px;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      color: var(--on-surface);
     }
 
     .modal-message {
-      margin: 0 0 20px;
-      font-size: 0.94rem;
+      margin: 0 0 18px;
+      font-size: 0.9rem;
       color: var(--on-surface-variant);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     .modal-actions {
@@ -1134,9 +997,9 @@
       background: var(--primary);
       color: var(--on-primary);
       border: none;
-      border-radius: 12px;
-      padding: 10px 22px;
-      font-size: 0.9rem;
+      border-radius: 11px;
+      padding: 9px 20px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -1146,28 +1009,26 @@
       background: var(--surface-variant);
       color: var(--on-surface);
       border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-size: 0.9rem;
+      border-radius: 11px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
       font-weight: 700;
-      text-decoration: none;
       cursor: pointer;
       font-family: inherit;
     }
 
-    /* Toast de feedback ao copiar e-mail */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 26px;
-      transform: translateX(-50%) translateY(18px);
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
       z-index: 70;
       background: #0F2142;
       color: #FFFFFF;
       border: 1px solid rgba(44, 230, 255, 0.45);
       padding: 10px 18px;
       border-radius: var(--radius-pill);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       opacity: 0;
@@ -1181,210 +1042,160 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Acessibilidade foco */
     a:focus-visible,
     button:focus-visible {
       outline: 3px solid var(--primary);
       outline-offset: 2px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 780px) {
+      .hero-compact {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        height: 145px;
+        order: -1;
+      }
+      .hero-media::after {
+        background: linear-gradient(to top, rgba(11, 25, 51, 0.72) 0%, transparent 55%);
+      }
       .topbar-inner {
-        padding: 10px 14px;
+        justify-content: space-between;
       }
-      .nav-support-btn .btn-text {
-        display: none;
+      .main-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
       }
-      .hero-cover-frame {
-        aspect-ratio: 16 / 9;
-        border-radius: 16px;
+      .tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 7px 8px;
+        font-size: 0.8rem;
       }
-      .app-icon-wrap {
-        width: 82px;
-        height: 82px;
-        margin-top: -40px;
+    }
+
+    @media (max-width: 480px) {
+      .hero-copy {
+        padding: 16px;
       }
-      .summary-card {
-        flex-direction: column;
+      .apps-grid {
+        grid-template-columns: 1fr;
       }
-      .doc-links-row {
-        flex-direction: column;
-      }
-      .back-to-top {
-        right: 14px;
-        bottom: 18px;
-        padding: 12px;
-      }
-      .back-to-top .btt-label {
+      .tab-count {
         display: none;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Barra superior fixa -->
-  <div class="topbar">
+  <!-- Barra superior fixa com Logo + Abas rápidas + Tema -->
+  <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#topo">
+      <a class="brand" href="#aplicativos" id="brandHomeLink">
         <span class="brand-logo-sm" aria-hidden="true">
           <img src="./assets/logo-linsrafa.jpg" alt="" />
         </span>
         <span>
           Apps linsrafa
-          <span class="brand-sub">Portfólio Oficial &bull; Android</span>
+          <span class="brand-sub">Rafael Sales Lins &bull; Android</span>
         </span>
       </a>
 
-      <div class="topbar-actions">
-        <a class="nav-support-btn" href="#suporte" title="Ir para o suporte oficial">
-          <span aria-hidden="true">✉️</span>
-          <span class="btn-text">Suporte</span>
-        </a>
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
-          <span id="themeIcon" aria-hidden="true">🌙</span>
-          <span id="themeLabel">Tema</span>
+      <nav class="main-tabs" role="tablist" aria-label="Navegação principal">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-aplicativos" data-tab="aplicativos">
+          <span>📱 Aplicativos</span>
+          <span class="tab-count" id="tabAppsCount">5</span>
         </button>
-      </div>
-    </div>
-  </div>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-politicas" data-tab="politicas">
+          <span>🛡️ Políticas</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-suporte" data-tab="suporte">
+          <span>✉️ Suporte</span>
+        </button>
+      </nav>
 
-  <!-- Cabeçalho Hero com Capa Oficial + Logo R -->
-  <header class="hero" id="topo">
-    <div class="hero-inner">
-      <div class="hero-cover-frame">
-        <img src="./assets/capa-linsrafa.jpg" alt="Capa oficial Apps linsrafa — desenvolvimento de aplicativos Android" />
-      </div>
-
-      <div class="app-icon-wrap">
-        <img src="./assets/logo-linsrafa.jpg" alt="Logo oficial Apps linsrafa" />
-      </div>
-
-      <h1>Apps <span class="accent-word">linsrafa</span></h1>
-      <p>
-        Aplicativos Android pensados para facilitar o seu dia a dia com agilidade,
-        design moderno e respeito absoluto à sua privacidade.
-      </p>
-
-      <div class="trust-pills">
-        <span class="pill">📱 Aplicativos Android</span>
-        <span class="pill">🛡️ Privacidade &amp; LGPD</span>
-        <span class="pill">⚡ Material Design 3</span>
-        <span class="pill">🇧🇷 Desenvolvido no Brasil</span>
-      </div>
-
-      <div class="meta-bar">
-        <span>Desenvolvedor: <strong>Rafael Sales Lins</strong></span>
-        <span class="meta-sep" aria-hidden="true">&bull;</span>
-        <span>Pseudônimo: <strong>linsrafa</strong></span>
-        <span class="meta-sep" aria-hidden="true">&bull;</span>
-        <span>Suporte: <strong>suportelinsrafa@gmail.com</strong></span>
-      </div>
-    </div>
-
-    <div class="hero-curve-edge" aria-hidden="true">
-      <svg viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,18 C360,42 1080,42 1440,18 L1440,40 L0,40 Z" fill="var(--bg)" />
-      </svg>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel">Tema</span>
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <div class="stack">
-      <!-- Resumo de boas-vindas -->
-      <div class="summary-card">
-        <div class="summary-icon" aria-hidden="true">🚀</div>
-        <div>
-          <strong>Bem-vindo ao portal oficial da Apps linsrafa</strong>
-          <p>
-            Aqui você encontra todos os nossos aplicativos para Android, links diretos para a
-            <strong>Google Play Store</strong>, acesso rápido às <strong>Políticas de Privacidade</strong>
-            e <strong>Termos de Uso</strong> de cada projeto, além do canal oficial de suporte da nossa equipe.
-          </p>
+  <main class="main-wrap">
+    <!-- Mini-Banner Horizontal Compacto (mostra a capa sem empurrar os apps) -->
+    <section class="hero-compact" aria-label="Apresentação Apps linsrafa">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">⚡ Portal Oficial Android</span>
+        <h1>Apps <span class="accent">linsrafa</span></h1>
+        <p>
+          Utilitários e entretenimento desenvolvidos no Brasil com foco em praticidade,
+          design Material 3 e respeito à sua privacidade (LGPD).
+        </p>
+        <div class="hero-meta-row">
+          <span class="hero-chip" id="heroLiveChip">📱 Carregando...</span>
+          <span class="hero-chip">🛡️ Conformidade LGPD</span>
+          <span class="hero-chip">✅ app-ads.txt ativo</span>
         </div>
       </div>
+      <div class="hero-media">
+        <img src="./assets/capa-linsrafa.jpg" alt="Capa oficial Apps linsrafa" />
+      </div>
+    </section>
 
-      <!-- Navegação rápida por tópicos -->
-      <section class="m3-card toc-card" aria-label="Navegação rápida">
-        <p class="section-eyebrow">Navegação rápida</p>
-        <nav class="toc-grid">
-          <a href="#aplicativos">📱 Aplicativos</a>
-          <a href="#politicas">🛡️ Políticas e Termos</a>
-          <a href="#sobre">💡 Sobre a linsrafa</a>
-          <a href="#suporte">✉️ Suporte Geral</a>
-        </nav>
-      </section>
+    <!-- ABA 1: APLICATIVOS (Ativa por padrão — já aparece na 1ª tela!) -->
+    <section id="panel-aplicativos" class="tab-panel active" role="tabpanel" aria-label="Aplicativos">
+      <div class="toolbar-row">
+        <div class="filter-pills" role="group" aria-label="Filtrar aplicativos">
+          <button type="button" class="filter-btn active" data-filter="all" id="filterAllBtn">Todos (5)</button>
+          <button type="button" class="filter-btn" data-filter="live" id="filterLiveBtn">Na Google Play (2)</button>
+          <button type="button" class="filter-btn" data-filter="soon" id="filterSoonBtn">Em breve (3)</button>
+        </div>
+        <span class="toolbar-hint">Use <strong>🛡️</strong> em cada card para abrir a Política do app</span>
+      </div>
 
-      <!-- Seção 1: Aplicativos -->
-      <section id="aplicativos" class="m3-card portal-section">
-        <div class="sec-head">
-          <div class="sec-head-left">
-            <div class="sec-badge" aria-hidden="true">📱</div>
-            <h2>Nossos Aplicativos</h2>
-          </div>
-          <span class="sec-counter" id="appsCounter">Carregando...</span>
+      <div class="apps-grid" id="appsGrid"></div>
+    </section>
+
+    <!-- ABA 2: POLÍTICAS DE PRIVACIDADE E TERMOS -->
+    <section id="panel-politicas" class="tab-panel" role="tabpanel" aria-label="Políticas de Privacidade e Termos">
+      <div class="m3-card">
+        <div class="panel-head">
+          <div class="panel-badge" aria-hidden="true">🛡️</div>
+          <h2>Políticas de Privacidade e Termos de Uso</h2>
         </div>
         <p class="muted">
-          Conheça os projetos desenvolvidos sob o selo <strong>Apps linsrafa</strong>. Novos aplicativos em fase final de preparação receberão seus links oficiais da Google Play assim que forem publicados.
+          Acesso rápido aos documentos legais e de conformidade com a <strong>LGPD (Lei nº 13.709/2018)</strong> de cada aplicativo da Apps linsrafa:
         </p>
 
-        <!-- Os cards dos 5 apps são gerados automaticamente a partir do bloco APPS no final deste arquivo -->
-        <div class="apps-grid" id="appsGrid"></div>
-      </section>
-
-      <!-- Seção 2: Central de Políticas de Privacidade e Termos -->
-      <section id="politicas" class="m3-card portal-section">
-        <div class="sec-head">
-          <div class="sec-head-left">
-            <div class="sec-badge teal" aria-hidden="true">🛡️</div>
-            <h2>Políticas de Privacidade e Termos de Uso</h2>
-          </div>
-        </div>
-        <p class="muted">
-          Transparência é um dos nossos pilares. Acesse rapidamente os documentos legais e de conformidade com a <strong>LGPD (Lei nº 13.709/2018)</strong> de cada aplicativo:
-        </p>
-
-        <!-- Lista sincronizada automaticamente com o bloco APPS -->
         <ul class="policy-list" id="policyList"></ul>
-      </section>
 
-      <!-- Seção 3: Sobre -->
-      <section id="sobre" class="m3-card portal-section">
-        <div class="sec-head">
-          <div class="sec-head-left">
-            <div class="sec-badge navy" aria-hidden="true">💡</div>
-            <h2>Sobre a Apps linsrafa</h2>
+        <div class="pillars-grid">
+          <div class="pillar-tile">
+            <span class="label">Privacidade por Design</span>
+            <span class="value">Priorizamos processamento local e controle total do usuário sobre seus próprios dados.</span>
           </div>
+          <div class="pillar-tile">
+            <span class="label">Transparência Oficial</span>
+            <span class="value">Distribuição oficial via Google Play, Google Play Billing e verificação ativa via app-ads.txt.</span>
+          </div>
+          <div class="pillar-tile">
+            <span class="label">Desenvolvimento Nacional</span>
+            <span class="value">Projetos independentes desenvolvidos no Brasil por Rafael Sales Lins (linsrafa).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: SUPORTE GERAL DA EQUIPE -->
+    <section id="panel-suporte" class="tab-panel" role="tabpanel" aria-label="Suporte Geral">
+      <div class="m3-card">
+        <div class="panel-head">
+          <div class="panel-badge" aria-hidden="true">✉️</div>
+          <h2>Suporte Geral da Equipe</h2>
         </div>
         <p class="muted">
-          Desenvolvimento independente focado em utilitários práticos, entretenimento inteligente e experiência fluida para dispositivos Android:
-        </p>
-
-        <div class="info-grid">
-          <div class="info-tile">
-            <span class="label">Privacidade por Design</span>
-            <span class="value">Priorizamos processamento local e controle total do usuário sobre seus próprios dados, sempre em conformidade com a LGPD.</span>
-          </div>
-          <div class="info-tile">
-            <span class="label">Qualidade Visual</span>
-            <span class="value">Interfaces modernas baseadas em Material Design 3, com suporte a temas adaptativos, fluidez e atenção aos detalhes.</span>
-          </div>
-          <div class="info-tile">
-            <span class="label">Segurança Oficial</span>
-            <span class="value">Distribuição oficial via Google Play, pagamentos seguros pelo Google Play Billing e verificação ativa de inventário (app-ads.txt).</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Seção 4: Suporte Geral da Equipe -->
-      <section id="suporte" class="m3-card portal-section">
-        <div class="sec-head">
-          <div class="sec-head-left">
-            <div class="sec-badge" aria-hidden="true">✉️</div>
-            <h2>Suporte Geral da Equipe</h2>
-          </div>
-        </div>
-        <p>
-          Precisa de ajuda, quer enviar uma sugestão, relatar algum problema ou tirar dúvidas sobre qualquer um dos aplicativos da <strong>Apps linsrafa</strong>? Fale diretamente com a nossa equipe:
+          Tem alguma dúvida, sugestão, relato de problema ou solicitação geral sobre qualquer aplicativo da <strong>Apps linsrafa</strong>? Entre em contato pelo nosso canal oficial:
         </p>
 
         <div class="contact-card">
@@ -1405,26 +1216,18 @@
           </div>
 
           <p class="contact-hint">
-            Ao clicar no botão acima, seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte Geral — Apps linsrafa" pronto para agilizar o atendimento.
+            Ao clicar no botão acima, seu aplicativo de e-mail abrirá com o assunto "Suporte Geral — Apps linsrafa" pronto para agilizar o atendimento.
           </p>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <p>&copy; 2026 Apps linsrafa — Desenvolvido por Rafael Sales Lins. Todos os direitos reservados.</p>
   </footer>
 
-  <!-- Botão flutuante Voltar ao Topo -->
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo da página" title="Voltar ao topo">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M18 15l-6-6-6 6" />
-    </svg>
-    <span class="btt-label">Topo</span>
-  </button>
-
-  <!-- Modal exibido automaticamente quando um link ainda não está disponível -->
+  <!-- Modal exibido automaticamente quando um link ainda não está preenchido -->
   <div class="modal-backdrop" id="unavailableModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
     <div class="modal-box">
       <div class="modal-icon" aria-hidden="true">⏳</div>
@@ -1434,7 +1237,7 @@
       </p>
       <div class="modal-actions">
         <button type="button" class="modal-btn-primary" id="closeModalBtn">Entendi</button>
-        <a href="#suporte" class="modal-btn-secondary" id="modalSupportBtn">Falar com o Suporte</a>
+        <button type="button" class="modal-btn-secondary" id="modalSupportBtn">Ir para o Suporte</button>
       </div>
     </div>
   </div>
@@ -1469,13 +1272,12 @@
         name: "Calcula PIX",
         category: "Finanças & Utilitários",
         accent: "#00A884",
-        description: "Calculadora prática com geração instantânea de QR Codes e códigos Pix Copia e Cola, janela flutuante e chaves armazenadas 100% localmente no seu celular.",
-        tags: ["100% Offline", "QR Code Pix", "Janela Flutuante"],
+        description: "Calculadora com geração offline de QR Codes Pix, janela flutuante e chaves armazenadas localmente.",
 
         /* ---- COLE OU ATUALIZE OS LINKS AQUI ---- */
         playStoreUrl: "https://play.google.com/store/apps/details?id=com.linsrafa.calculapix&pcampaignid=web_share",
         privacyUrl: "",   // <-- Cole aqui a URL da Política de Privacidade do Calcula PIX
-        termsUrl: "",     // <-- Opcional (deixe vazio se não houver Termos de Uso separados)
+        termsUrl: "",
 
         iconSvg: `<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -1527,8 +1329,7 @@
         name: "Gerenciador de Páscoa",
         category: "Negócios & Confeitaria",
         accent: "#E87150",
-        description: "Organize encomendas, sabores, catálogo de produtos, recibos em PDF, carteira Pix e backup seguro na nuvem ou offline para confeiteiros.",
-        tags: ["Encomendas", "Recibos PDF", "Offline ou Nuvem"],
+        description: "Gestão de encomendas, catálogo de sabores, recibos PDF, carteira Pix e backup offline ou em nuvem.",
 
         /* ---- COLE OU ATUALIZE OS LINKS AQUI ---- */
         playStoreUrl: "https://play.google.com/store/apps/details?id=com.linsrafa.gerenciadordepascoa&pcampaignid=web_share",
@@ -1570,8 +1371,7 @@
         name: "CineBlend",
         category: "Entretenimento & Cinema",
         accent: "#D600FF",
-        description: "Curadoria cinematográfica inteligente com IA para misturar filmes e séries, descobrir títulos perfeitos e encontrar onde assistir nos streamings do Brasil.",
-        tags: ["IA Cinematográfica", "Streamings BR", "Modo Escuro Neon"],
+        description: "Curadoria inteligente com IA para misturar filmes e séries e descobrir onde assistir no Brasil.",
 
         /* ---- COLE OU ATUALIZE OS LINKS AQUI ---- */
         playStoreUrl: "", // <-- Cole aqui o link da Google Play do CineBlend quando publicar
@@ -1601,8 +1401,7 @@
         name: "Jogada da VEZ",
         category: "Jogos & Diversão",
         accent: "#00B8D4",
-        description: "Arenas interativas de sorteios, dados, roletas e placares para animar encontros com amigos e família — sem cadastro e com dados salvos no dispositivo.",
-        tags: ["Sem Cadastro", "Dados & Roleta", "Visual Arcade"],
+        description: "Arenas de sorteios, dados, roletas e placares com visual arcade, sem cadastro e dados locais.",
 
         /* ---- COLE OU ATUALIZE OS LINKS AQUI ---- */
         playStoreUrl: "", // <-- Cole aqui o link da Google Play do Jogada da VEZ quando publicar
@@ -1639,8 +1438,7 @@
         name: "Recibo MEU",
         category: "Produtividade & Documentos",
         accent: "#1565C0",
-        description: "Emissão rápida de recibos profissionais em PDF com assinatura digital, logotipo, busca automática de CEP e arquitetura 100% offline com criptografia AES-256.",
-        tags: ["100% Offline", "AES-256-GCM", "Sem Anúncios"],
+        description: "Emissão de recibos profissionais em PDF com assinatura digital, 100% offline e criptografia AES-256.",
 
         /* ---- COLE OU ATUALIZE OS LINKS AQUI ---- */
         playStoreUrl: "", // <-- Cole aqui o link da Google Play do Recibo MEU quando publicar
@@ -1669,11 +1467,20 @@
       const themeIcon = document.getElementById("themeIcon");
       const themeLabel = document.getElementById("themeLabel");
       const metaTheme = document.getElementById("metaThemeColor");
-      const backToTop = document.getElementById("backToTop");
       const media = window.matchMedia("(prefers-color-scheme: dark)");
 
+      const tabButtons = document.querySelectorAll(".tab-btn[data-tab]");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const brandHomeLink = document.getElementById("brandHomeLink");
+
+      const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
+      const filterAllBtn = document.getElementById("filterAllBtn");
+      const filterLiveBtn = document.getElementById("filterLiveBtn");
+      const filterSoonBtn = document.getElementById("filterSoonBtn");
+      const tabAppsCount = document.getElementById("tabAppsCount");
+      const heroLiveChip = document.getElementById("heroLiveChip");
+
       const appsGrid = document.getElementById("appsGrid");
-      const appsCounter = document.getElementById("appsCounter");
       const policyList = document.getElementById("policyList");
 
       const modal = document.getElementById("unavailableModal");
@@ -1685,6 +1492,7 @@
       const copyEmailBtn = document.getElementById("copyEmailBtn");
       const toast = document.getElementById("toast");
 
+      let activeFilter = "all";
       let lastFocusedElement = null;
       let toastTimer = null;
 
@@ -1692,97 +1500,277 @@
         return typeof url === "string" && url.trim().length > 0;
       }
 
-      /* 1. Renderização automática dos cards de apps e central de políticas */
-      function renderApps() {
-        const liveCount = APPS.filter(function (app) { return hasUrl(app.playStoreUrl); }).length;
-        const totalCount = APPS.length;
-        appsCounter.textContent = liveCount + " de " + totalCount + " na Google Play";
+      /* 1. Troca de Abas (com suporte a #hash na URL) */
+      function activateTab(tabName, updateHash) {
+        const validTabs = ["aplicativos", "politicas", "suporte"];
+        const target = validTabs.indexOf(tabName) !== -1 ? tabName : "aplicativos";
 
-        const playIconSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.868v16.264c0 1.24 1.356 2.002 2.417 1.358l13.214-8.132c1.003-.617 1.003-2.099 0-2.716L7.417 2.51C6.356 1.866 5 2.628 5 3.868z"/></svg>';
+        tabButtons.forEach(function (btn) {
+          const isCurrent = btn.getAttribute("data-tab") === target;
+          btn.classList.toggle("active", isCurrent);
+          btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        });
+
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === "panel-" + target);
+        });
+
+        if (updateHash && history.replaceState) {
+          history.replaceState(null, "", "#" + target);
+        }
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activateTab(btn.getAttribute("data-tab"), true);
+        });
+      });
+
+      brandHomeLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        activateTab("aplicativos", true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* 2. Contadores e Filtros */
+      function syncCounts() {
+        const total = APPS.length;
+        const live = APPS.filter(function (a) { return hasUrl(a.playStoreUrl); }).length;
+        const soon = total - live;
+
+        tabAppsCount.textContent = String(total);
+        heroLiveChip.textContent = "📱 " + live + " na Google Play • " + soon + " em breve";
+        filterAllBtn.textContent = "Todos (" + total + ")";
+        filterLiveBtn.textContent = "Na Google Play (" + live + ")";
+        filterSoonBtn.textContent = "Em breve (" + soon + ")";
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeFilter = btn.getAttribute("data-filter");
+          filterButtons.forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderAppsGrid();
+        });
+      });
+
+      /* 3. Renderização da grade compacta de aplicativos */
+      function renderAppsGrid() {
+        const filtered = APPS.filter(function (app) {
+          if (activeFilter === "live") return hasUrl(app.playStoreUrl);
+          if (activeFilter === "soon") return !hasUrl(app.playStoreUrl);
+          return true;
+        });
+
+        const playIconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.868v16.264c0 1.24 1.356 2.002 2.417 1.358l13.214-8.132c1.003-.617 1.003-2.099 0-2.716L7.417 2.51C6.356 1.866 5 2.628 5 3.868z"/></svg>';
 
         appsGrid.innerHTML = "";
+
+        filtered.forEach(function (app) {
+          const isStoreLive = hasUrl(app.playStoreUrl);
+          const isPrivacyLive = hasUrl(app.privacyUrl);
+          const hasTerms = app.id === "cineblend" || hasUrl(app.termsUrl);
+          const isTermsLive = hasUrl(app.termsUrl);
+
+          const card = document.createElement("article");
+          card.className = "app-card";
+          card.style.setProperty("--app-accent", app.accent);
+
+          /* Topo do card */
+          const top = document.createElement("div");
+          top.className = "app-card-top";
+
+          const iconWrap = document.createElement("div");
+          iconWrap.className = "app-card-icon";
+          iconWrap.setAttribute("aria-hidden", "true");
+          iconWrap.innerHTML = app.iconSvg;
+
+          const head = document.createElement("div");
+          head.className = "app-card-head";
+
+          const title = document.createElement("h3");
+          title.className = "app-card-title";
+          title.textContent = app.name;
+
+          const subline = document.createElement("div");
+          subline.className = "app-subline";
+
+          const cat = document.createElement("span");
+          cat.className = "app-category";
+          cat.textContent = app.category;
+
+          const badge = document.createElement("span");
+          badge.className = "status-badge " + (isStoreLive ? "live" : "soon");
+          badge.innerHTML = '<span class="status-dot"></span>';
+          badge.appendChild(document.createTextNode(isStoreLive ? "Google Play" : "Em breve"));
+
+          subline.appendChild(cat);
+          subline.appendChild(badge);
+          head.appendChild(title);
+          head.appendChild(subline);
+          top.appendChild(iconWrap);
+          top.appendChild(head);
+
+          /* Descrição */
+          const desc = document.createElement("p");
+          desc.className = "app-desc";
+          desc.textContent = app.description;
+
+          /* Ações (enxutas: Google Play + Privacidade [+ Termos se houver]) */
+          const actions = document.createElement("div");
+          actions.className = "app-actions";
+
+          if (isStoreLive) {
+            const storeLink = document.createElement("a");
+            storeLink.className = "btn-store available";
+            storeLink.href = app.playStoreUrl.trim();
+            storeLink.target = "_blank";
+            storeLink.rel = "noopener noreferrer";
+            storeLink.innerHTML = playIconSvg;
+            storeLink.appendChild(document.createTextNode(" Google Play ↗"));
+            actions.appendChild(storeLink);
+          } else {
+            const storeBtn = document.createElement("button");
+            storeBtn.type = "button";
+            storeBtn.className = "btn-store unavailable";
+            storeBtn.setAttribute("data-unavailable-app", app.name);
+            storeBtn.setAttribute("data-unavailable-kind", "store");
+            storeBtn.textContent = "⏳ Em breve";
+            actions.appendChild(storeBtn);
+          }
+
+          if (isPrivacyLive) {
+            const privLink = document.createElement("a");
+            privLink.className = "btn-doc-mini";
+            privLink.href = app.privacyUrl.trim();
+            privLink.target = "_blank";
+            privLink.rel = "noopener noreferrer";
+            privLink.title = "Política de Privacidade — " + app.name;
+            privLink.textContent = "🛡️ Privacidade";
+            actions.appendChild(privLink);
+          } else {
+            const privBtn = document.createElement("button");
+            privBtn.type = "button";
+            privBtn.className = "btn-doc-mini unavailable";
+            privBtn.title = "Política de Privacidade — " + app.name;
+            privBtn.setAttribute("data-unavailable-app", app.name);
+            privBtn.setAttribute("data-unavailable-kind", "privacy");
+            privBtn.textContent = "🛡️ Privacidade";
+            actions.appendChild(privBtn);
+          }
+
+          if (hasTerms) {
+            if (isTermsLive) {
+              const termsLink = document.createElement("a");
+              termsLink.className = "btn-doc-mini";
+              termsLink.href = app.termsUrl.trim();
+              termsLink.target = "_blank";
+              termsLink.rel = "noopener noreferrer";
+              termsLink.title = "Termos de Uso — " + app.name;
+              termsLink.textContent = "📜";
+              actions.appendChild(termsLink);
+            } else {
+              const termsBtn = document.createElement("button");
+              termsBtn.type = "button";
+              termsBtn.className = "btn-doc-mini unavailable";
+              termsBtn.title = "Termos de Uso — " + app.name;
+              termsBtn.setAttribute("data-unavailable-app", app.name);
+              termsBtn.setAttribute("data-unavailable-kind", "terms");
+              termsBtn.textContent = "📜";
+              actions.appendChild(termsBtn);
+            }
+          }
+
+          card.appendChild(top);
+          card.appendChild(desc);
+          card.appendChild(actions);
+          appsGrid.appendChild(card);
+        });
+      }
+
+      /* 4. Renderização da aba Políticas & Termos */
+      function renderPolicyList() {
         policyList.innerHTML = "";
 
         APPS.forEach(function (app) {
           const isStoreLive = hasUrl(app.playStoreUrl);
           const isPrivacyLive = hasUrl(app.privacyUrl);
-          const hasTermsField = typeof app.termsUrl === "string" && (app.id === "cineblend" || hasUrl(app.termsUrl));
+          const hasTerms = app.id === "cineblend" || hasUrl(app.termsUrl);
           const isTermsLive = hasUrl(app.termsUrl);
 
-          /* Card do App */
-          const card = document.createElement("article");
-          card.className = "app-card";
-          card.style.setProperty("--app-accent", app.accent);
-
-          const tagsHtml = app.tags.map(function (t) {
-            return '<span class="app-tag">' + t + "</span>";
-          }).join("");
-
-          const statusHtml = isStoreLive
-            ? '<span class="status-badge live"><span class="status-dot"></span>Disponível na Google Play</span>'
-            : '<span class="status-badge soon"><span class="status-dot"></span>Em preparação</span>';
-
-          const storeBtnHtml = isStoreLive
-            ? '<a class="btn-store available" href="' + app.playStoreUrl.trim() + '" target="_blank" rel="noopener noreferrer">' + playIconSvg + " Abrir na Google Play ↗</a>"
-            : '<button type="button" class="btn-store unavailable" data-unavailable-app="' + app.name + '" data-unavailable-kind="store">⏳ Google Play (Em breve)</button>';
-
-          const privacyBtnHtml = isPrivacyLive
-            ? '<a class="btn-doc" href="' + app.privacyUrl.trim() + '" target="_blank" rel="noopener noreferrer">🛡️ Privacidade ↗</a>'
-            : '<button type="button" class="btn-doc unavailable" data-unavailable-app="' + app.name + '" data-unavailable-kind="privacy">🛡️ Privacidade</button>';
-
-          let termsBtnHtml = "";
-          if (hasTermsField) {
-            termsBtnHtml = isTermsLive
-              ? '<a class="btn-doc" href="' + app.termsUrl.trim() + '" target="_blank" rel="noopener noreferrer">📜 Termos ↗</a>'
-              : '<button type="button" class="btn-doc unavailable" data-unavailable-app="' + app.name + '" data-unavailable-kind="terms">📜 Termos</button>';
-          }
-
-          card.innerHTML =
-            '<div class="app-card-top">' +
-              '<div class="app-card-icon" aria-hidden="true">' + app.iconSvg + "</div>" +
-              '<div class="app-card-head">' +
-                '<h3 class="app-card-title">' + app.name + "</h3>" +
-                '<span class="app-category">' + app.category + "</span>" +
-                statusHtml +
-              "</div>" +
-            "</div>" +
-            '<p class="app-desc">' + app.description + "</p>" +
-            '<div class="app-tags">' + tagsHtml + "</div>" +
-            '<div class="app-actions">' +
-              storeBtnHtml +
-              '<div class="doc-links-row">' + privacyBtnHtml + termsBtnHtml + "</div>" +
-            "</div>";
-
-          appsGrid.appendChild(card);
-
-          /* Linha na Central de Políticas */
           const row = document.createElement("li");
           row.className = "policy-row";
           row.style.setProperty("--row-accent", app.accent);
 
-          const policyChipHtml = isPrivacyLive
-            ? '<a class="chip-link" href="' + app.privacyUrl.trim() + '" target="_blank" rel="noopener noreferrer">🛡️ Política de Privacidade ↗</a>'
-            : '<button type="button" class="chip-link unavailable" data-unavailable-app="' + app.name + '" data-unavailable-kind="privacy">🛡️ Política de Privacidade</button>';
+          const left = document.createElement("div");
+          left.className = "policy-row-left";
 
-          let termsChipHtml = "";
-          if (hasTermsField) {
-            termsChipHtml = isTermsLive
-              ? '<a class="chip-link" href="' + app.termsUrl.trim() + '" target="_blank" rel="noopener noreferrer">📜 Termos de Uso ↗</a>'
-              : '<button type="button" class="chip-link unavailable" data-unavailable-app="' + app.name + '" data-unavailable-kind="terms">📜 Termos de Uso</button>';
+          const miniIcon = document.createElement("div");
+          miniIcon.className = "policy-mini-icon";
+          miniIcon.setAttribute("aria-hidden", "true");
+          miniIcon.innerHTML = app.iconSvg;
+
+          const info = document.createElement("div");
+          info.className = "policy-row-info";
+          const strong = document.createElement("strong");
+          strong.textContent = app.name;
+          const sub = document.createElement("span");
+          sub.textContent = app.category + (isStoreLive ? " • Em produção na Google Play" : " • Em preparação");
+
+          info.appendChild(strong);
+          info.appendChild(sub);
+          left.appendChild(miniIcon);
+          left.appendChild(info);
+
+          const links = document.createElement("div");
+          links.className = "policy-row-links";
+
+          if (isPrivacyLive) {
+            const pLink = document.createElement("a");
+            pLink.className = "chip-link";
+            pLink.href = app.privacyUrl.trim();
+            pLink.target = "_blank";
+            pLink.rel = "noopener noreferrer";
+            pLink.textContent = "🛡️ Política de Privacidade ↗";
+            links.appendChild(pLink);
+          } else {
+            const pBtn = document.createElement("button");
+            pBtn.type = "button";
+            pBtn.className = "chip-link unavailable";
+            pBtn.setAttribute("data-unavailable-app", app.name);
+            pBtn.setAttribute("data-unavailable-kind", "privacy");
+            pBtn.textContent = "🛡️ Política de Privacidade";
+            links.appendChild(pBtn);
           }
 
-          row.innerHTML =
-            '<div class="policy-row-info">' +
-              "<strong>" + app.name + "</strong>" +
-              "<span>" + app.category + (isStoreLive ? " &bull; Em produção na Google Play" : " &bull; Em breve na Google Play") + "</span>" +
-            "</div>" +
-            '<div class="policy-row-links">' + policyChipHtml + termsChipHtml + "</div>";
+          if (hasTerms) {
+            if (isTermsLive) {
+              const tLink = document.createElement("a");
+              tLink.className = "chip-link";
+              tLink.href = app.termsUrl.trim();
+              tLink.target = "_blank";
+              tLink.rel = "noopener noreferrer";
+              tLink.textContent = "📜 Termos de Uso ↗";
+              links.appendChild(tLink);
+            } else {
+              const tBtn = document.createElement("button");
+              tBtn.type = "button";
+              tBtn.className = "chip-link unavailable";
+              tBtn.setAttribute("data-unavailable-app", app.name);
+              tBtn.setAttribute("data-unavailable-kind", "terms");
+              tBtn.textContent = "📜 Termos de Uso";
+              links.appendChild(tBtn);
+            }
+          }
 
+          row.appendChild(left);
+          row.appendChild(links);
           policyList.appendChild(row);
         });
       }
 
-      /* 2. Modal de "Site temporariamente indisponível" */
+      /* 5. Modal "Site temporariamente indisponível" */
       function openUnavailableModal(appName, kind) {
         lastFocusedElement = document.activeElement;
         modalTitle.textContent = "Site temporariamente indisponível";
@@ -1820,7 +1808,11 @@
       });
 
       closeModalBtn.addEventListener("click", closeUnavailableModal);
-      modalSupportBtn.addEventListener("click", closeUnavailableModal);
+
+      modalSupportBtn.addEventListener("click", function () {
+        closeUnavailableModal();
+        activateTab("suporte", true);
+      });
 
       modal.addEventListener("click", function (event) {
         if (event.target === modal) {
@@ -1834,7 +1826,7 @@
         }
       });
 
-      /* 3. Alternância de Tema Claro / Escuro */
+      /* 6. Alternância de Tema Claro / Escuro */
       try {
         const saved = localStorage.getItem("linsrafa-theme");
         if (saved === "dark" || saved === "light") {
@@ -1870,23 +1862,7 @@
       media.addEventListener("change", syncThemeUI);
       syncThemeUI();
 
-      /* 4. Botão Voltar ao Topo */
-      function syncBackToTop() {
-        if (window.scrollY > 280) {
-          backToTop.classList.add("visible");
-        } else {
-          backToTop.classList.remove("visible");
-        }
-      }
-
-      backToTop.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-
-      window.addEventListener("scroll", syncBackToTop, { passive: true });
-      syncBackToTop();
-
-      /* 5. Copiar e-mail com toast */
+      /* 7. Copiar e-mail */
       function showToast(text) {
         toast.textContent = text;
         toast.classList.add("show");
@@ -1909,7 +1885,15 @@
         }
       });
 
-      renderApps();
+      /* 8. Inicialização */
+      syncCounts();
+      renderAppsGrid();
+      renderPolicyList();
+
+      const initialHash = window.location.hash.replace("#", "").toLowerCase();
+      if (initialHash === "politicas" || initialHash === "suporte" || initialHash === "aplicativos") {
+        activateTab(initialHash, false);
+      }
     })();
   </script>
 </body>
